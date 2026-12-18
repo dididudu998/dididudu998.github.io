@@ -12,10 +12,8 @@ cd dist
 
 if [ -d "_astro" ]; then
   mv _astro astro
-  # Update all references from /_astro/ to /astro/
-  find . -name "*.html" -exec sed -i 's|/_astro/|/astro/|g' {} +
-  find . -name "*.js" -exec sed -i 's|/_astro/|/astro/|g' {} +
-  find . -name "*.css" -exec sed -i 's|/_astro/|/astro/|g' {} +
+  # Byte-level replace to preserve UTF-8 Chinese text
+  python -c "import pathlib;[p.write_bytes(p.read_bytes().replace(b'/_astro/',b'/astro/')) for p in pathlib.Path('.').rglob('*') if p.suffix in ('.html','.js','.css') and p.is_file()]"
   echo "   Done renaming."
 fi
 
@@ -25,7 +23,7 @@ git init
 git add -A
 git commit -m "Deploy Fuwari blog $(date +%Y-%m-%d)"
 git branch -M master
-git remote add origin git@github.com:dididudu998/dididudu998.github.io.git
+git remote add origin https://github.com/dididudu998/dididudu998.github.io.git
 git push --force origin master
 
 echo "==> Deploy complete!"

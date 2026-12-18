@@ -20,8 +20,8 @@ cd dist
 
 if exist "_astro" (
     move _astro astro >nul
-    REM Use PowerShell to do the find-replace
-    powershell -Command "Get-ChildItem -Recurse -Include *.html,*.js,*.css | ForEach-Object { (Get-Content $_.FullName -Raw) -replace '/_astro/', '/astro/' | Set-Content $_.FullName -NoNewline }"
+    REM Byte-level find-replace to avoid corrupting UTF-8 Chinese text
+    python -c "import pathlib;[p.write_bytes(p.read_bytes().replace(b'/_astro/',b'/astro/')) for p in pathlib.Path('.').rglob('*') if p.suffix in ('.html','.js','.css') and p.is_file()]"
     echo    Done renaming.
 )
 
@@ -31,7 +31,7 @@ git init
 git add -A
 git commit -m "%MSG%"
 git branch -M master
-git remote add origin git@github.com:dididudu998/dididudu998.github.io.git
+git remote add origin https://github.com/dididudu998/dididudu998.github.io.git
 git push --force origin master
 
 echo ==^> Deploy complete!
