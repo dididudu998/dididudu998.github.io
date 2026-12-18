@@ -33,5 +33,11 @@ git commit -m "%MSG%"
 git branch -M master
 git remote add origin https://github.com/dididudu998/dididudu998.github.io.git
 git push --force origin master
+if %ERRORLEVEL% NEQ 0 (
+    echo.
+    echo [FAILED] git push failed - the site was NOT updated!
+    echo          Check your network / Git credentials, then re-run this script.
+    exit /b 1
+)
 
 echo ==^> Deploy complete!

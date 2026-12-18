@@ -24,6 +24,10 @@ git add -A
 git commit -m "Deploy Fuwari blog $(date +%Y-%m-%d)"
 git branch -M master
 git remote add origin https://github.com/dididudu998/dididudu998.github.io.git
-git push --force origin master
+if ! git push --force origin master; then
+  echo "==> [FAILED] git push failed - the site was NOT updated!"
+  echo "    Check your network / Git credentials, then re-run this script."
+  exit 1
+fi
 
 echo "==> Deploy complete!"
